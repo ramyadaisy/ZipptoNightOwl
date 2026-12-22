@@ -1,0 +1,9 @@
+Check,Rows before,Affected,Rows after,Action
+UTC timestamps,340249,102224,340249,Convert Z timestamps to IST and keep local app times
+City spelling,340249,102359,340249,Use city from the store master
+Missing promo code,340249,280899,340249,Retain blank values
+Missing delivery minutes,340249,18921,340249,Verify no delivered orders lack delivery time
+Repeated order IDs,340249,3702,336547,Normalize then remove matching copies
+Test rows,336547,900,335647,Exclude flagged tests
+Cancelled orders,335647,8661,326986,Exclude from delivered orders
+Refund rows,326986,10005,316981,Attach signed GMV to original order and count delivery once
