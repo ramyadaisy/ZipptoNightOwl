@@ -1,0 +1,13 @@
+*.zip
+data/*
+!data/README.md
+orders.csv
+customers.csv
+experiment_assignment.csv
+delivered_clean.csv
+.env
+.env.*
+.streamlit/secrets.toml
+.ipynb_checkpoints/
+__pycache__/
+.venv/
