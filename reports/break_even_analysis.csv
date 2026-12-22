@@ -1,0 +1,5 @@
+city,current_orders,avg_variable_margin,fixed_cost,required_orders,extra_orders,growth_required_pct
+Bengaluru,10070,49.39,515200.0,10431.0,361.0,3.58
+Gurugram,5239,47.68,515200.0,10805.0,5566.0,106.24
+Hyderabad,5061,49.65,515200.0,10376.0,5315.0,105.02
+Mumbai,8973,48.01,515200.0,10732.0,1759.0,19.6
