@@ -1,0 +1,13 @@
+﻿Question No,Business Question,Answer,Python Query
+1,Total delivered orders after cleaning,316981,df['order_id'].nunique()
+2,Net GMV ranking by city,"1. Bengaluru ₹32,123,771.74 | 2. Mumbai ₹29,164,027.49 | 3. Gurugram ₹17,017,372.66 | 4. Hyderabad ₹16,815,852.52",orders.groupby('city')['net_gmv'].sum().sort_values(ascending=False)
+3,Night order percentage,16.89%,orders['night'].mean() * 100
+4,Average order value,"Day ₹575.30, Night ₹475.08",orders.groupby('night')['gmv'].mean()
+5,On-time delivery percentage,"Day 66.58%, Night 80.31%",orders.groupby('night')['on_time'].mean() * 100
+6,Contribution margin per order,"Day ₹97.17, Night ₹-21.52","day['variable_margin'].mean(), (night['variable_margin'].sum() - fixed_cost) / len(night)"
+7,City with highest loss per night order,Hyderabad ₹-52.14,"q7['margin_per_order'].idxmin(), q7['margin_per_order'].min()"
+8,Night customer repeat rate,85.72%,(night.groupby('customer_id').size() >= 2).mean() * 100
+9,Refund rate,"Day 1.81%, Night 2.72%",orders.groupby('night')['refund'].sum().abs() / orders.groupby('night')['gmv'].sum() * 100
+10,Duplicate rows removed,3702,raw_orders['order_id'].duplicated().sum()
+11,Raw UTC timestamps,102224,raw_orders['created_at'].str.endswith('Z').sum()
+12,Free delivery experiment lift,"Free 0.746706, Control 0.650129, Lift 14.8550%",q12 = assignment.groupby('experiment_group')['night_orders'].mean(); (q12['free_delivery'] / q12['control'] - 1) * 100
